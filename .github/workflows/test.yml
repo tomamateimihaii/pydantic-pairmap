@@ -38,6 +38,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: python -m pip install ".[sdk,agents]"
+      - run: python -m pip install ".[sdk,agents,checks]"
+      - run: python -m pip check
       - run: python examples/openai_offline.py
       - run: python examples/agents_offline.py

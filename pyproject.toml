@@ -20,7 +20,7 @@ pairmap = "pydantic_pairmap.cli:main"
 
 [project.optional-dependencies]
 checks = ["jsonschema>=4.22,<5"]
-sdk = ["openai>=2,<3", "httpx>=0.27,<1"]
+sdk = ["openai>=3.48,<4", "httpx2>=2.12,<3"]
 agents = ["openai-agents>=0.30,<1"]
 
 [tool.setuptools.package-data]

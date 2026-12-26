@@ -2,7 +2,7 @@
 
 import json
 
-import httpx
+import httpx2
 from openai import OpenAI, pydantic_function_tool
 from pydantic import BaseModel
 
@@ -45,7 +45,7 @@ def check_schema(schema, field):
     return resolve(pair["properties"]["value"])
 
 
-def reply(request: httpx.Request) -> httpx.Response:
+def reply(request: httpx2.Request) -> httpx2.Response:
     body = json.loads(request.content)
     if request.url.path == "/v1/responses":
         fmt = body["text"]["format"]
@@ -59,7 +59,7 @@ def reply(request: httpx.Request) -> httpx.Response:
             "status": "completed",
             "content": [text],
         }
-        return httpx.Response(
+        return httpx2.Response(
             200,
             json={
                 "id": "resp_demo",
@@ -86,7 +86,7 @@ def reply(request: httpx.Request) -> httpx.Response:
         "function": {"name": "PlanRestock", "arguments": json.dumps(RESTOCK)},
     }
     message = {"role": "assistant", "content": None, "tool_calls": [call]}
-    return httpx.Response(
+    return httpx2.Response(
         200,
         json={
             "id": "chatcmpl-demo",
@@ -103,7 +103,7 @@ def main():
         api_key="offline-example",
         base_url="https://example.invalid/v1",
         max_retries=0,
-        http_client=httpx.Client(transport=httpx.MockTransport(reply), trust_env=False),
+        http_client=httpx2.Client(transport=httpx2.MockTransport(reply), trust_env=False),
     ) as client:
         response = client.responses.parse(
             model="offline-demo",
