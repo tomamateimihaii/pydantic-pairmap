@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pydantic-pairmap"
+version = "0.1.0"
+description = "Use typed Python dictionaries with closed JSON schemas for agent tools and structured outputs"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["pydantic>=2.11,<3"]
+
+[project.urls]
+Repository = "https://github.com/tomamateimihaii/pydantic-pairmap"
+
+[project.scripts]
+pairmap = "pydantic_pairmap.cli:main"
+
+[project.optional-dependencies]
+checks = ["jsonschema>=4.22,<5"]
+sdk = ["openai>=2,<3", "httpx>=0.27,<1"]
+agents = ["openai-agents>=0.30,<1"]
+
+[tool.setuptools.package-data]
+pydantic_pairmap = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
